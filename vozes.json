@@ -1,0 +1,312 @@
+{
+ "falas": {
+  "abertura-ele": {
+   "audio": "assets/apresentadores/abertura-ele.mp3",
+   "duracao": 8.88,
+   "texto": "Boa noite, Avaré. Começa agora o Telejornal Avaré em Foco, com as notícias da nossa cidade, só com fonte conferida."
+  },
+  "abertura-ela": {
+   "audio": "assets/apresentadores/abertura-ela.mp3",
+   "duracao": 8.14,
+   "texto": "Boa noite. Hoje tem esporte, saúde, estradas, serviço e o policial de Avaré. Fique com a gente."
+  },
+  "chamada-policial-ela": {
+   "audio": "assets/apresentadores/chamada-policial-ela.mp3",
+   "duracao": 7.49,
+   "texto": "Agora, o policial Avaré em Foco. Só ocorrência da nossa cidade, com fonte citada."
+  },
+  "chamada-policial-ele": {
+   "audio": "assets/apresentadores/chamada-policial-ele.mp3",
+   "duracao": 7.49,
+   "texto": "E atenção: emergência é cento e noventa, cento e noventa e três ou cento e noventa e dois."
+  },
+  "encerramento-ela": {
+   "audio": "assets/apresentadores/encerramento-ela.mp3",
+   "duracao": 7.71,
+   "texto": "O Telejornal Avaré em Foco fica por aqui. A redação segue conferindo as fontes durante o dia."
+  },
+  "encerramento-ele": {
+   "audio": "assets/apresentadores/encerramento-ele.mp3",
+   "duracao": 5.23,
+   "texto": "Obrigado pela audiência, Avaré. Até a próxima edição. Boa noite."
+  }
+ },
+ "ela": {
+  "pronto-socorro-desfibriladores": {
+   "audio": "assets/narracoes-ela/pronto-socorro-desfibriladores.mp3",
+   "duracao": 44.37,
+   "legendas": [
+    {
+     "ate": 9.01,
+     "texto": "Saúde em Avaré. O Pronto-Socorro Municipal e a rede de saúde podem receber reforço de desfibriladores."
+    },
+    {
+     "ate": 22.67,
+     "texto": "A Prefeitura homologou registro de preços de cento e oito mil, novecentos e sessenta e sete reais e trinta e nove centavos, publicado no Semanário Oficial de segunda-feira, dia vinte e oito."
+    },
+    {
+     "ate": 32.2,
+     "texto": "O planejamento contempla até dez desfibriladores externos automáticos, com baterias e eletrodos para adultos e crianças."
+    },
+    {
+     "ate": 44.34,
+     "texto": "Atenção: o registro de preços vem antes da compra. Quantidade final, distribuição entre as unidades e prazo de entrega ainda precisam ser confirmados."
+    }
+   ]
+  },
+  "transito-caminhao-castello": {
+   "audio": "assets/narracoes-ela/transito-caminhao-castello.mp3",
+   "duracao": 43.45,
+   "legendas": [
+    {
+     "ate": 14.14,
+     "texto": "Trânsito em Avaré. Um caminhão carregado com material escolar tombou no domingo, dia vinte e sete de dezembro, no quilômetro duzentos e cinquenta da Rodovia Castello Branco, em Avaré."
+    },
+    {
+     "ate": 23.58,
+     "texto": "Segundo o Centro de Controle Multimodal da Artesp, duas pessoas tiveram ferimentos leves e outra saiu ilesa."
+    },
+    {
+     "ate": 33.46,
+     "texto": "A ocorrência foi registrada às duas e dois da tarde. A faixa um e o acostamento ficaram interditados até as cinco da tarde."
+    },
+    {
+     "ate": 43.43,
+     "texto": "Equipes da concessionária e da Polícia Militar Rodoviária atenderam a ocorrência. As circunstâncias do tombamento não foram informadas."
+    }
+   ]
+  },
+  "falta-agua-vila-jardim": {
+   "audio": "assets/narracoes-ela/falta-agua-vila-jardim.mp3",
+   "duracao": 35.67,
+   "legendas": [
+    {
+     "ate": 6.97,
+     "texto": "Moradores da Vila Jardim, em Avaré, relatam falta de água nesta quarta-feira, dia trinta."
+    },
+    {
+     "ate": 12.98,
+     "texto": "Avaré e Arandu já tiveram instabilidade no abastecimento durante o Natal."
+    },
+    {
+     "ate": 22.77,
+     "texto": "Até o fechamento desta matéria, a dimensão do problema e a previsão de regularização ainda não tinham confirmação da Sabesp."
+    },
+    {
+     "ate": 35.65,
+     "texto": "Para registrar a falta de água, ligue zero oitocentos, zero cinco cinco, zero um nove cinco, ou chame no WhatsApp onze, três três oito oito, oito mil."
+    }
+   ]
+  },
+  "santa-casa-cirurgia": {
+   "audio": "assets/narracoes-ela/santa-casa-cirurgia.mp3",
+   "duracao": 38.28,
+   "legendas": [
+    {
+     "ate": 10.79,
+     "texto": "A Santa Casa de Avaré anunciou duas vagas no Programa de Treinamento em Cirurgia Geral, credenciado pelo Colégio Brasileiro de Cirurgiões."
+    },
+    {
+     "ate": 15.8,
+     "texto": "O programa dura três anos, com formação teórica e prática."
+    },
+    {
+     "ate": 27.55,
+     "texto": "O edital pode ser pedido pelo e-mail adm, arroba santacasaavare, ponto com, ponto br, ou no site da Santa Casa, na página de editais."
+    },
+    {
+     "ate": 38.26,
+     "texto": "A Santa Casa fica na Rua Paraíba, número mil e três, no Centro. Telefone: quatorze, três sete um um, nove um zero zero."
+    }
+   ]
+  },
+  "pat-vagas": {
+   "audio": "assets/narracoes-ela/pat-vagas.mp3",
+   "duracao": 37.97,
+   "legendas": [
+    {
+     "ate": 11.66,
+     "texto": "O Posto de Atendimento ao Trabalhador de Avaré tem sessenta e seis vagas abertas, em trinta e duas funções, segundo o boletim do dia vinte e dois de dezembro."
+    },
+    {
+     "ate": 19.63,
+     "texto": "Entre os destaques estão quinze vagas de atendente de lanchonete e dez de motorista de ônibus urbano."
+    },
+    {
+     "ate": 33.12,
+     "texto": "O PAT fica no Resolve Fácil, no prédio do Poupatempo, Avenida Major Rangel, número mil e oitocentos. Telefone: quatorze, três sete três dois, um quatro um quatro."
+    },
+    {
+     "ate": 37.95,
+     "texto": "Confirme antes de ir, porque a lista pode mudar sem aviso."
+    }
+   ]
+  },
+  "temporal-vila-martins": {
+   "audio": "assets/narracoes-ela/temporal-vila-martins.mp3",
+   "duracao": 30.79,
+   "legendas": [
+    {
+     "ate": 9.01,
+     "texto": "O temporal de domingo, dia vinte e sete de dezembro, inundou a Rua Nicola Pizza, na Vila Martins três, em Avaré."
+    },
+    {
+     "ate": 19.67,
+     "texto": "A chuva também causou estragos na Associação Athlética Avareense, que ficou fechada na segunda-feira, dia vinte e oito, para reparos."
+    },
+    {
+     "ate": 30.77,
+     "texto": "A Defesa Civil mantém o alerta. Em emergência, ligue cento e noventa e nove, da Defesa Civil, ou cento e noventa e três, do Corpo de Bombeiros."
+    }
+   ]
+  },
+  "ponto-facultativo": {
+   "audio": "assets/narracoes-ela/ponto-facultativo.mp3",
+   "duracao": 28.54,
+   "legendas": [
+    {
+     "ate": 2.84,
+     "texto": "Boa noite. Avaré em Foco."
+    },
+    {
+     "ate": 7.76,
+     "texto": "Quinta-feira, dia trinta e um, tem ponto facultativo em Avaré."
+    },
+    {
+     "ate": 18.29,
+     "texto": "Urgência e emergência em saúde, Farmácia Municipal Central, assistência social vinte e quatro horas, limpeza e varrição seguem mantidos."
+    },
+    {
+     "ate": 28.52,
+     "texto": "A Feira da Lua foi antecipada para quarta-feira, dia trinta, das cinco da tarde às dez e meia da noite, na Concha Acústica."
+    }
+   ]
+  },
+  "emergencia": {
+   "audio": "assets/narracoes-ela/emergencia.mp3",
+   "duracao": 28.23,
+   "legendas": [
+    {
+     "ate": 6.36,
+     "texto": "Avaré decretou situação de emergência por cento e oitenta dias, depois das chuvas."
+    },
+    {
+     "ate": 22.76,
+     "texto": "O decreto número oito mil novecentos e cinquenta e sete, de oito de dezembro de dois mil e vinte e seis, foi publicado no Semanário Oficial Eletrônico número dois mil oitocentos e noventa e cinco, de nove de dezembro."
+    },
+    {
+     "ate": 28.2,
+     "texto": "Também foi criado um grupo de trabalho para a reconstrução da cidade."
+    }
+   ]
+  },
+  "transito-bmw-paulo-novaes": {
+   "audio": "assets/narracoes-ela/transito-bmw-paulo-novaes.mp3",
+   "duracao": 33.66,
+   "legendas": [
+    {
+     "ate": 13.66,
+     "texto": "Trânsito em Avaré. Uma colisão envolvendo uma BMW branca foi registrada na Avenida Paulo Novaes, em frente ao Cemitério, na terça-feira, dia vinte e nove de dezembro."
+    },
+    {
+     "ate": 24.32,
+     "texto": "A polícia atendeu a ocorrência. O Jornal Daniela Work também relatou o acidente próximo ao cemitério, sem informação sobre os envolvidos."
+    },
+    {
+     "ate": 33.64,
+     "texto": "Fontes: Folha de Avaré e Região, Jornal Diário Avaré e Jornal Daniela Work, do dia vinte e nove de dezembro."
+    }
+   ]
+  },
+  "policial-fiacao-250mil": {
+   "audio": "assets/narracoes-ela/policial-fiacao-250mil.mp3",
+   "duracao": 47.06,
+   "legendas": [
+    {
+     "ate": 15.01,
+     "texto": "Policial Avaré em Foco, ocorrências recentes de dezembro em Avaré. Um funcionário de concessionária de energia, de quarenta e seis anos, foi preso na madrugada de domingo, dia vinte de dezembro."
+    },
+    {
+     "ate": 28.93,
+     "texto": "Ele é suspeito de furtar duzentos e cinquenta mil reais em fiação elétrica às margens da Estrada Coronel Eduardo Lopes de Oliveira, que liga Avaré a Itatinga."
+    },
+    {
+     "ate": 39.38,
+     "texto": "Outro homem também foi preso, suspeito de participação. Segundo a apuração, o funcionário usava uniforme e foi encontrado em Botucatu."
+    },
+    {
+     "ate": 47.04,
+     "texto": "A perícia vai avaliar os danos. O caso foi registrado como furto e é investigado pela Polícia Civil."
+    }
+   ]
+  },
+  "policial-dig-alimentos": {
+   "audio": "assets/narracoes-ela/policial-dig-alimentos.mp3",
+   "duracao": 42.71,
+   "legendas": [
+    {
+     "ate": 17.75,
+     "texto": "Policial Avaré em Foco, ocorrências recentes de dezembro em Avaré. A Delegacia de Investigações Gerais de Avaré recuperou, aqui em Avaré, mais de treze toneladas de alimentos desviados em um estelionato ocorrido em Itápolis."
+    },
+    {
+     "ate": 27.02,
+     "texto": "A ação foi no dia quatro de dezembro. Um homem de trinta e sete anos foi preso em flagrante por receptação qualificada."
+    },
+    {
+     "ate": 37.64,
+     "texto": "Os alimentos estavam em um depósito no Jardim Brabância, em Avaré: quarenta e três mil, quatrocentas e oitenta e seis unidades."
+    },
+    {
+     "ate": 42.69,
+     "texto": "O homem foi indiciado e ficou à disposição da Justiça."
+    }
+   ]
+  },
+  "policial-golpe-entrega": {
+   "audio": "assets/narracoes-ela/policial-golpe-entrega.mp3",
+   "duracao": 53.32,
+   "legendas": [
+    {
+     "ate": 9.97,
+     "texto": "Policial Avaré em Foco. A Polícia Militar prendeu uma dupla suspeita de tentar aplicar o golpe da falsa entrega em Avaré."
+    },
+    {
+     "ate": 19.76,
+     "texto": "Segundo a corporação, a estratégia seria obter a biometria facial das vítimas para movimentar contas bancárias sem autorização."
+    },
+    {
+     "ate": 38.73,
+     "texto": "O veículo foi localizado no cruzamento das ruas Rio de Janeiro e São Paulo, na Vila São Felipe. No carro, os policiais encontraram seis celulares, colete refletivo, etiquetas de entrega e uma panela de pressão usada numa tentativa de golpe."
+    },
+    {
+     "ate": 53.3,
+     "texto": "Os dois homens foram levados ao Plantão Policial e permaneceram recolhidos, aguardando audiência de custódia. Alerta: não deixe fotografar o seu rosto em entrega que você não reconhece."
+    }
+   ]
+  }
+ },
+ "ele_extra": {
+  "policial-golpe-entrega": {
+   "audio": "https://vanderlei3838.github.io/app-avare-em-foco/assets/narracoes/policial-golpe-entrega.mp3",
+   "duracao": 52.5,
+   "legendas": [
+    {
+     "ate": 9.44,
+     "texto": "Policial Avaré em Foco. A Polícia Militar prendeu uma dupla suspeita de tentar aplicar o golpe da falsa entrega em Avaré."
+    },
+    {
+     "ate": 19.34,
+     "texto": "Segundo a corporação, a estratégia seria obter a biometria facial das vítimas para movimentar contas bancárias sem autorização."
+    },
+    {
+     "ate": 38.07,
+     "texto": "O veículo foi localizado no cruzamento das ruas Rio de Janeiro e São Paulo, na Vila São Felipe. No carro, os policiais encontraram seis celulares, colete refletivo, etiquetas de entrega e uma panela de pressão usada numa tentativa de golpe."
+    },
+    {
+     "ate": 52.5,
+     "texto": "Os dois homens foram levados ao Plantão Policial e permaneceram recolhidos, aguardando audiência de custódia. Alerta: não deixe fotografar o seu rosto em entrega que você não reconhece."
+    }
+   ]
+  }
+ }
+}
