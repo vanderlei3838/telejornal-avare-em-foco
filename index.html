@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8e1">
 <title>Telejornal Avaré em Foco</title>
-<meta name="description" content="Telejornal de Avaré: bancada, Vanderlei em 3D, apresentadora e as notícias da cidade, só com fonte conferida.">
+<meta name="description" content="Telejornal de Avaré: bancada, Vanderlei e Tia Cida em 3D de traje a rigor, imagens da matéria nos painéis e as notícias da cidade, só com fonte conferida.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-bandeira-192.png">
 <style>
@@ -35,9 +35,10 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .painel.lateral.policial{background:linear-gradient(180deg,#fff5f5,#ffe3e3)}
 .painel.lateral.policial .valor{color:var(--vermelho)}
 /* imagem da matéria nos painéis atrás dos apresentadores */
-.painel .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:0;transform:scale(1.03);transition:opacity .75s ease,transform 9s linear;z-index:0}
-.painel.mostra-imagem .fundo{opacity:1;transform:scale(1.16)}
-.painel .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,50,94,.05),rgba(18,50,94,.28));opacity:0;transition:opacity .75s}
+.painel .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:0;transform:scale(1.03);transition:opacity .35s ease;z-index:0}
+.painel.mostra-imagem .fundo{opacity:1;animation:kenburns 9s linear forwards}
+@keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.16)}}
+.painel .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,50,94,.05),rgba(18,50,94,.28));opacity:0;transition:opacity .35s}
 .painel.mostra-imagem .veu{opacity:1}
 .painel.central .conteudo{position:absolute;inset:0;z-index:2;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s,transform .5s}
 .painel.central.mostra-imagem .conteudo{opacity:0!important;visibility:hidden;transform:scale(.92);pointer-events:none}
@@ -57,8 +58,12 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .pessoa{width:49%;max-width:270px;transition:transform .5s,filter .5s;filter:saturate(.94);position:relative;text-align:center}
 .pessoa img.avatar3d{height:min(56vw,400px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 .pessoa .nome{position:absolute;left:50%;transform:translateX(-50%);bottom:15%;background:var(--marinho);color:#fff;font-weight:900;font-size:clamp(11px,3.2vw,15px);padding:4px 12px;border-radius:999px;border:2px solid var(--ouro2);white-space:nowrap;box-shadow:0 4px 10px rgba(13,36,71,.35)}
+.pessoa .pilha{position:relative}
+.pessoa img.avatar3d.falando-img{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0}
 .pessoa.falando img.avatar3d{animation:fala3d .9s ease-in-out infinite}
-@keyframes fala3d{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(.7deg)}}
+.pessoa.falando img.avatar3d.falando-img{animation:bocaImg .38s steps(1,end) infinite}
+@keyframes bocaImg{0%,45%{opacity:1}50%,100%{opacity:0}}
+@keyframes fala3d{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(.9deg)}65%{transform:translateY(-2px) rotate(-.7deg)}}
 .pessoa.ativa{transform:translateY(-6px) scale(1.04);filter:none}
 .pessoa.olhando{transform:rotate(1.6deg)}
 .pessoa svg{width:100%;height:auto;display:block;overflow:visible}
@@ -129,17 +134,17 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
    </div>
    <div class="chao"></div>
    <div class="apresentadores">
-    <div class="pessoa" id="pessoaEle" aria-label="Vanderlei, apresentador">
-     <img class="avatar3d" src="assets/avatar3d/vanderlei-3d.webp?v=3" alt="Avatar 3D do Vanderlei, de boné branco e regata branca, apresentando o telejornal">
+    <div class="pessoa" id="pessoaEle" aria-label="Vanderlei, apresentador de terno e gravata">
+     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/vanderlei-terno.webp?v=4" alt="Avatar 3D do Vanderlei de terno e gravata, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/vanderlei-terno-falando.webp?v=4" alt=""></div>
      <div class="nome">VANDERLEI</div>
     </div>
-    <div class="pessoa" id="pessoaEla" aria-label="Apresentadora">
-     <img class="avatar3d" src="assets/avatar3d/apresentadora-3d.webp?v=3" alt="Apresentadora 3D do telejornal">
-     <div class="nome">APRESENTADORA</div>
+    <div class="pessoa" id="pessoaEla" aria-label="Tia Cida, apresentadora de roupa social">
+     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/tia-cida-social.webp?v=4" alt="Avatar 3D da Tia Cida de roupa social, óculos rosa e colar de coração, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/tia-cida-social-falando.webp?v=4" alt=""></div>
+     <div class="nome">TIA CIDA</div>
     </div>
    </div>
    <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
-   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div><div class="quem" id="lowerQuem">Com Vanderlei e a apresentadora</div></div>
+   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div><div class="quem" id="lowerQuem">Com Vanderlei e Tia Cida, de traje a rigor</div></div>
   </div>
   <div class="legenda" id="legenda">Boa noite, Avaré. Toque em “Assistir ao telejornal”.</div>
  </div>
@@ -202,28 +207,28 @@ const IMAGENS_PROPRIAS=new Set(["corrida-kids","pronto-socorro-desfibriladores",
 function imagemDaMateria(n){
  const direta=n.imagem||n.foto||n.img||n.imagem_url||n.foto_url;
  if(direta)return direta.startsWith("http")||direta.startsWith("data:")?direta:BASE_BLOG+direta.replace(/^\//,"");
- if(IMAGENS_PROPRIAS.has(n.id))return "assets/materias/"+n.id+".webp?v=3";
+ if(IMAGENS_PROPRIAS.has(n.id))return "assets/materias/"+n.id+".webp?v=4";
  const ed=editoria(n);
  const generica={"Policial":"generica-policial","Saúde":"generica-saude","Esporte":"generica-esporte","Emprego e comércio":"generica-emprego","Cidade":"generica-cidade"}[ed]||"generica-cidade";
- return "assets/materias/"+generica+".webp?v=3";}
+ return "assets/materias/"+generica+".webp?v=4";}
 let imagemAtual="";
 function mostrarImagemPainel(src,alt){
  if(!src)return;
  const paineis=[$("painelEsquerdo"),$("painelCentral"),$("painelDireito")];
  const fundos=[$("fundoEsquerdo"),$("fundoCentral"),$("fundoDireito")];
  if(src!==imagemAtual){imagemAtual=src;fundos.forEach((img,i)=>{img.src=src;img.alt=i===1?(alt||"Imagem da matéria"):"";img.style.objectPosition=i===0?"22% 38%":i===2?"78% 38%":"center 38%";});}
- paineis.forEach(p=>{p.classList.remove("mostra-imagem");void p.offsetWidth;p.classList.add("mostra-imagem");});}
+ paineis.forEach(p=>p.classList.add("mostra-imagem"));fundos.forEach(img=>{img.style.animation="none";void img.offsetWidth;img.style.animation="";});}
 function montarFila(){
  fila=[];
  const f=vozes.falas;
- fila.push({quem:"ele",tag:"Abertura",manchete:"Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=3",audio:f["abertura-ele"].audio,legendas:[{ate:999,texto:f["abertura-ele"].texto}]});
+ fila.push({quem:"ele",tag:"Abertura",manchete:"Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=4",audio:f["abertura-ele"].audio,legendas:[{ate:999,texto:f["abertura-ele"].texto}]});
  fila.push({quem:"ela",tag:"Abertura",manchete:"As notícias da nossa cidade",imagem:"assets/bandeira-avare.jpg",audio:f["abertura-ela"].audio,legendas:[{ate:999,texto:f["abertura-ela"].texto}]});
  noticias.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
- fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias/generica-policial.webp?v=3",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
- fila.push({quem:"ele",tag:"Policial",manchete:"Emergência: 190, 193 ou 192",imagem:"assets/materias/emergencia.webp?v=3",audio:f["chamada-policial-ele"].audio,legendas:[{ate:999,texto:f["chamada-policial-ele"].texto}]});
+ fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias/generica-policial.webp?v=4",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
+ fila.push({quem:"ele",tag:"Policial",manchete:"Emergência: 190, 193 ou 192",imagem:"assets/materias/emergencia.webp?v=4",audio:f["chamada-policial-ele"].audio,legendas:[{ate:999,texto:f["chamada-policial-ele"].texto}]});
  POLICIAL.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
  fila.push({quem:"ela",tag:"Encerramento",manchete:"Obrigado pela audiência",imagem:"assets/bandeira-avare.jpg",audio:f["encerramento-ela"].audio,legendas:[{ate:999,texto:f["encerramento-ela"].texto}]});
- fila.push({quem:"ele",tag:"Encerramento",manchete:"Até a próxima edição. Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=3",audio:f["encerramento-ele"].audio,legendas:[{ate:999,texto:f["encerramento-ele"].texto}]});
+ fila.push({quem:"ele",tag:"Encerramento",manchete:"Até a próxima edição. Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=4",audio:f["encerramento-ele"].audio,legendas:[{ate:999,texto:f["encerramento-ele"].texto}]});
 }
 function vinheta(){try{const C=new(window.AudioContext||window.webkitAudioContext)();const notas=[392,523.25,659.25,783.99];notas.forEach((fq,i)=>{const o=C.createOscillator(),g=C.createGain();o.type="triangle";o.frequency.value=fq;g.gain.setValueAtTime(.0001,C.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.16,C.currentTime+i*.16+.03);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+i*.16+.5);o.connect(g).connect(C.destination);o.start(C.currentTime+i*.16);o.stop(C.currentTime+i*.16+.55);});}catch(e){}}
 function marcarQuem(quem){
@@ -238,7 +243,7 @@ function tocarIndice(i){
  mostrarImagemPainel(s.imagem,"Imagem da matéria: "+s.manchete);
  if(fila[i+1]&&fila[i+1].imagem){const pre=new Image();pre.src=fila[i+1].imagem;}
  $("lowerTag").textContent=s.tag;$("lowerManchete").textContent=s.manchete;
- $("lowerQuem").textContent=s.quem==="ela"?"Com a apresentadora":"Com Vanderlei, na bancada";
+ $("lowerQuem").textContent=s.quem==="ela"?"Com a Tia Cida, na bancada":"Com Vanderlei, na bancada";
  $("legenda").textContent=s.legendas&&s.legendas[0]?s.legendas[0].texto:s.manchete;
  $("estado").textContent="No ar: "+(i+1)+" de "+fila.length+" — "+s.tag;
  $("barraProgresso").style.width=((i)/fila.length*100)+"%";
@@ -284,7 +289,7 @@ montarFila();render();
  montarFila();render();}catch(e){}})();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
 </script>
 </body>
 </html>
