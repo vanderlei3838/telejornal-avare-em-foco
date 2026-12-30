@@ -21,7 +21,7 @@ header p{margin:2px 0 0;font-size:12.5px;color:var(--suave)}
 main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 /* ===== ESTÚDIO ===== */
 .estudio{position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--ouro2);box-shadow:0 10px 30px rgba(18,50,94,.25);background:linear-gradient(180deg,#dceeff 0%,#f4f9ff 55%,#e8eef7 100%)}
-.paineis{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:6px;padding:26px 10px 62%}
+.paineis{position:absolute;inset:0;display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:6px;padding:26px 10px 54%}
 .painel{border-radius:10px;border:2px solid rgba(255,255,255,.9);box-shadow:inset 0 0 0 2px rgba(18,50,94,.15),0 4px 14px rgba(18,50,94,.18);overflow:hidden;position:relative}
 .painel.central{background:linear-gradient(160deg,#12325e,#1b4a8a 55%,#2f7fc4);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
 .painel.central .logo{font-weight:900;font-size:clamp(17px,5.4vw,30px);letter-spacing:.5px;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -36,9 +36,8 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .painel.lateral.policial .valor{color:var(--vermelho)}
 /* imagem da matéria nos painéis atrás dos apresentadores */
 .painel .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;opacity:0;transform:scale(1.03);transition:opacity .35s ease;z-index:0}
-.painel.mostra-imagem .fundo{opacity:1;animation:kenburns 9s linear forwards}
-@keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.16)}}
-.painel .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,50,94,.05),rgba(18,50,94,.28));opacity:0;transition:opacity .35s}
+.painel.mostra-imagem .fundo{opacity:1}
+.painel .veu{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,50,94,0),rgba(18,50,94,.12));opacity:0;transition:opacity .35s}
 .painel.mostra-imagem .veu{opacity:1}
 .painel.central .conteudo{position:absolute;inset:0;z-index:2;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .5s,transform .5s}
 .painel.central.mostra-imagem .conteudo{opacity:0!important;visibility:hidden;transform:scale(.92);pointer-events:none}
@@ -46,26 +45,30 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .painel.central.mostra-imagem .selo-imagem{opacity:1;transform:none}
 .painel.lateral .conteudo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transition:.5s}
 .painel.lateral.mostra-imagem{justify-content:flex-end}
-.painel.lateral.mostra-imagem .conteudo{background:rgba(255,255,255,.9);border-radius:8px;padding:4px 6px;margin-bottom:6px;box-shadow:0 3px 10px rgba(18,50,94,.25)}
+.painel.lateral.mostra-imagem .conteudo{display:none}
 .painel.lateral.mostra-imagem .mini{display:none}
-.card .foto-materia{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:2px solid #f2c94c}
+.card .foto-materia{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:6px;border:2px solid #f2c94c}
+.credito-foto{font-size:11.5px;color:var(--suave);font-weight:700;margin:0 0 10px}
+.sem-foto{background:#eef3fb;border:2px dashed #c99700;border-radius:12px;padding:16px;margin-bottom:10px;color:var(--marinho);font-weight:800;text-align:center}
+.painel.central .credito-painel{position:absolute;left:0;right:0;top:36px;bottom:auto;text-align:center;z-index:3;background:rgba(13,36,71,.88);color:#fff;font-size:10.5px;font-weight:800;padding:4px 8px;opacity:0;transition:opacity .35s}
+.painel.central.mostra-imagem .credito-painel,.painel.central.sem-foto-painel .credito-painel{opacity:1}
+.painel.central.sem-foto-painel .conteudo{opacity:1!important;visibility:visible;transform:none}
+.painel.central .conteudo .manchete-semfoto{font-weight:900;font-size:clamp(14px,4vw,20px);line-height:1.2}
 .letreiro{position:absolute;left:0;right:0;top:0;background:rgba(18,50,94,.92);color:#fff;font-size:12.5px;font-weight:700;padding:5px 0;overflow:hidden;white-space:nowrap;z-index:5}
 .letreiro div{display:inline-block;padding-left:100%;animation:corre 36s linear infinite}
 @keyframes corre{to{transform:translateX(-100%)}}
-.cena{position:relative;aspect-ratio:4/5.1;max-height:640px;width:100%}
+.cena{position:relative;aspect-ratio:4/4.7;max-height:600px;width:100%}
 @media(min-width:640px){.cena{aspect-ratio:16/11}}
-.apresentadores{position:absolute;left:0;right:0;bottom:24.5%;display:flex;justify-content:center;align-items:flex-end;gap:1%;z-index:3}
-.pessoa{width:49%;max-width:270px;transition:transform .5s,filter .5s;filter:saturate(.94);position:relative;text-align:center}
-.pessoa img.avatar3d{height:min(56vw,400px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
-.pessoa .nome{position:absolute;left:50%;transform:translateX(-50%);bottom:15%;background:var(--marinho);color:#fff;font-weight:900;font-size:clamp(11px,3.2vw,15px);padding:4px 12px;border-radius:999px;border:2px solid var(--ouro2);white-space:nowrap;box-shadow:0 4px 10px rgba(13,36,71,.35)}
+.apresentadores{position:absolute;left:0;right:0;bottom:31%;display:flex;justify-content:center;align-items:flex-end;gap:7%;z-index:3}
+.pessoa{width:36%;max-width:205px;position:relative;text-align:center}
+.pessoa::before{content:"";position:absolute;left:2%;right:2%;top:16%;bottom:-4%;background:linear-gradient(180deg,#2b5ea3,#12325e);border:3px solid #f2c94c;border-radius:46% 46% 14px 14px;z-index:0;box-shadow:0 8px 16px rgba(18,50,94,.3)}
+.pessoa .pilha{z-index:1}
+.pessoa img.avatar3d{height:min(40vw,252px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
+.pessoa .nome{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:6%;z-index:2;background:var(--marinho);color:#fff;font-weight:900;font-size:clamp(11px,3.2vw,15px);padding:4px 12px;border-radius:999px;border:2px solid var(--ouro2);white-space:nowrap;box-shadow:0 4px 10px rgba(13,36,71,.35)}
 .pessoa .pilha{position:relative}
 .pessoa img.avatar3d.falando-img{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0}
-.pessoa.falando img.avatar3d{animation:fala3d .9s ease-in-out infinite}
-.pessoa.falando img.avatar3d.falando-img{animation:bocaImg .38s steps(1,end) infinite}
-@keyframes bocaImg{0%,45%{opacity:1}50%,100%{opacity:0}}
-@keyframes fala3d{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(.9deg)}65%{transform:translateY(-2px) rotate(-.7deg)}}
-.pessoa.ativa{transform:translateY(-6px) scale(1.04);filter:none}
-.pessoa.olhando{transform:rotate(1.6deg)}
+.pessoa.falando img.avatar3d.falando-img{animation:bocaImg .62s ease-in-out infinite}
+@keyframes bocaImg{0%,38%{opacity:1}58%,100%{opacity:0}}
 .pessoa svg{width:100%;height:auto;display:block;overflow:visible}
 .boca{transform-origin:center;transform-box:fill-box}
 .falando .boca{animation:boca .28s ease-in-out infinite alternate}
@@ -79,14 +82,17 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .braco-gesto{transform-origin:12% 8%;transform-box:fill-box;transition:transform .45s}
 .falando .braco-gesto{animation:gesto 1.3s ease-in-out infinite}
 @keyframes gesto{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
-.bancada{position:absolute;left:3%;right:3%;bottom:19.5%;height:10%;z-index:4;background:linear-gradient(180deg,#ffffff 0%,#eef3fb 18%,#12325e 19%,#1b4a8a 78%,#0d2447 100%);border-radius:14px 14px 20px 20px;box-shadow:0 14px 24px rgba(13,36,71,.35);display:flex;align-items:center;justify-content:center}
+.bancada{position:absolute;left:5%;right:5%;bottom:23%;height:9.5%;z-index:4;background:linear-gradient(180deg,#ffffff 0%,#eef3fb 18%,#12325e 19%,#1b4a8a 78%,#0d2447 100%);border-radius:14px 14px 20px 20px;box-shadow:0 14px 24px rgba(13,36,71,.35);display:flex;align-items:center;justify-content:center}
 .bancada::before{content:"";position:absolute;top:15%;left:0;right:0;height:5px;background:var(--ouro2)}
 .bancada .marca{color:#fff;font-weight:900;font-size:clamp(15px,4.6vw,24px);letter-spacing:1px;margin-top:2%}
 .bancada .marca span{color:var(--ouro2)}
+.bancada .plaquinha{position:absolute;top:34%;background:#fff;color:var(--marinho);font-weight:900;font-size:clamp(9px,2.8vw,13px);padding:3px 9px;border-radius:999px;border:2px solid var(--ouro2);white-space:nowrap}
+.bancada .plaquinha.esquerda{left:7%}.bancada .plaquinha.direita{right:7%}
+@media(max-width:480px){.bancada .marca{font-size:11px;letter-spacing:0}.bancada .plaquinha{top:38%;font-size:9px;padding:2px 6px}.bancada .plaquinha.esquerda{left:3%}.bancada .plaquinha.direita{right:3%}}
 .chao{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(180deg,#d7e3f2,#b9cbe4);z-index:1}
 .lower{position:absolute;left:8px;right:8px;bottom:6px;z-index:6;background:rgba(255,255,255,.96);border-left:6px solid var(--ouro);border-radius:10px;padding:8px 12px;box-shadow:0 6px 18px rgba(13,36,71,.25)}
 .lower .tag{font-size:11px;font-weight:900;color:var(--ouro);letter-spacing:.8px;text-transform:uppercase}
-.lower .manchete{font-size:clamp(15px,4.4vw,21px);font-weight:900;color:var(--marinho);line-height:1.2}
+.lower .manchete{font-size:clamp(14px,4vw,19px);font-weight:900;color:var(--marinho);line-height:1.2}
 .lower .quem{font-size:12px;color:var(--suave);margin-top:2px;font-weight:700}
 .legenda{background:#10263f;color:#fff;border-radius:0 0 18px 18px;padding:12px 16px;font-size:clamp(16px,4.8vw,21px);font-weight:700;line-height:1.35;min-height:64px;display:flex;align-items:center}
 .controles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
@@ -129,22 +135,22 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
   <div class="cena">
    <div class="paineis">
     <div class="painel lateral" id="painelEsquerdo"><img class="fundo" id="fundoEsquerdo" alt=""><div class="veu"></div><div class="conteudo"><div class="rotulo">AVARÉ</div><div class="valor" id="painelData">—</div><div class="mini" id="painelHora">—</div></div></div>
-    <div class="painel central" id="painelCentral"><img class="fundo" id="fundoCentral" alt="Imagem da matéria no painel do telejornal"><div class="veu"></div><div class="conteudo"><img src="assets/bandeira-avare.jpg" alt="Bandeira de Avaré"><div class="logo">AVARÉ <span>EM FOCO</span></div><div class="sub">O telejornal da nossa cidade</div></div><div class="selo-imagem">● IMAGEM DA MATÉRIA</div></div>
+    <div class="painel central" id="painelCentral"><img class="fundo" id="fundoCentral" alt="Imagem da matéria no painel do telejornal"><div class="veu"></div><div class="conteudo"><img src="assets/bandeira-avare.jpg" alt="Bandeira de Avaré"><div class="logo">AVARÉ <span>EM FOCO</span></div><div class="sub">O telejornal da nossa cidade</div></div><div class="selo-imagem" id="seloImagem">● FOTO REAL DA FONTE</div><div class="credito-painel" id="creditoPainel"></div></div>
     <div class="painel lateral policial" id="painelDireito"><img class="fundo" id="fundoDireito" alt=""><div class="veu"></div><div class="conteudo"><div class="rotulo">POLICIAL</div><div class="valor" id="painelPolicial">—</div><div class="mini">matérias de polícia e trânsito de Avaré</div></div></div>
    </div>
    <div class="chao"></div>
    <div class="apresentadores">
     <div class="pessoa" id="pessoaEle" aria-label="Vanderlei, apresentador de terno e gravata">
-     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/vanderlei-terno.webp?v=4" alt="Avatar 3D do Vanderlei de terno e gravata, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/vanderlei-terno-falando.webp?v=4" alt=""></div>
+     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/vanderlei-terno.webp?v=5" alt="Avatar 3D do Vanderlei de terno e gravata, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/vanderlei-terno-falando.webp?v=5" alt=""></div>
      <div class="nome">VANDERLEI</div>
     </div>
     <div class="pessoa" id="pessoaEla" aria-label="Tia Cida, apresentadora de roupa social">
-     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/tia-cida-social.webp?v=4" alt="Avatar 3D da Tia Cida de roupa social, óculos rosa e colar de coração, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/tia-cida-social-falando.webp?v=4" alt=""></div>
+     <div class="pilha"><img class="avatar3d" src="assets/avatar3d/tia-cida-social.webp?v=5" alt="Avatar 3D da Tia Cida de roupa social, óculos rosa e colar de coração, apresentando o telejornal"><img class="avatar3d falando-img" src="assets/avatar3d/tia-cida-social-falando.webp?v=5" alt=""></div>
      <div class="nome">TIA CIDA</div>
     </div>
    </div>
-   <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
-   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div><div class="quem" id="lowerQuem">Com Vanderlei e Tia Cida, de traje a rigor</div></div>
+   <div class="bancada"><span class="plaquinha esquerda">VANDERLEI</span><div class="marca">AVARÉ <span>EM FOCO</span></div><span class="plaquinha direita">TIA CIDA</span></div>
+   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div><div class="quem" id="lowerQuem">Vanderlei e Tia Cida sentados na bancada</div></div>
   </div>
   <div class="legenda" id="legenda">Boa noite, Avaré. Toque em “Assistir ao telejornal”.</div>
  </div>
@@ -161,7 +167,7 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
 
  <div class="chips" id="chips"></div>
  <h2>Matérias da edição<span class="linha"></span></h2>
- <p class="aviso">Toque em “Assistir” e o apresentador chama a matéria na bancada, com voz de jornal gravada e legenda grande. Fonte citada em cada uma; nada inventado.</p>
+ <p class="aviso">Toque em “Assistir” e o apresentador chama a matéria na bancada, com voz de jornal gravada, legenda grande e a foto real publicada pela fonte atrás, creditada. Fonte citada em cada uma; nada inventado.</p>
  <div id="lista"></div>
 
  <div class="anuncie">
@@ -203,32 +209,43 @@ function audioDe(n,quem){
  if(ele)return{...ele,audio:ele.audio.startsWith("http")?ele.audio:BASE_BLOG+ele.audio,quemReal:"ele"};
  return null;}
 function quemApresenta(n,i){return vozes.ela[n.id]?"ela":"ele";}
-const IMAGENS_PROPRIAS=new Set(["corrida-kids","pronto-socorro-desfibriladores","ubs-costa-azul-furto","transito-caminhao-castello","operacao-ano-novo","falta-agua-vila-jardim","corrida-elias-ward","santa-casa-cirurgia","vacinacao-antirrabica","pat-vagas","balanco-industria-comercio","temporal-vila-martins","arvore-vila-operaria","ponto-facultativo","facilita","emergencia","policial-faca-idosos","policial-golpe-entrega","policial-medida-protetiva","transito-bmw-paulo-novaes","transito-capotamento-paranapanema","policial-fiacao-250mil","policial-procurado-paraiba","policial-dig-alimentos"]);
+const FOTOS_REAIS=new Set(["corrida-kids", "pronto-socorro-desfibriladores", "ubs-costa-azul-furto", "transito-caminhao-castello", "operacao-ano-novo", "falta-agua-vila-jardim", "corrida-elias-ward", "santa-casa-cirurgia", "vacinacao-antirrabica", "pat-vagas", "balanco-industria-comercio", "temporal-vila-martins", "arvore-vila-operaria", "ponto-facultativo", "emergencia", "policial-faca-idosos", "policial-golpe-entrega", "policial-medida-protetiva", "transito-bmw-paulo-novaes", "transito-capotamento-paranapanema", "policial-fiacao-250mil", "policial-procurado-paraiba", "policial-dig-alimentos"]);
+const CREDITO_FOTO={"corrida-kids": "Em Pauta Avaré", "pronto-socorro-desfibriladores": "Em Pauta Avaré", "ubs-costa-azul-furto": "Em Pauta Avaré", "transito-caminhao-castello": "A Voz do Vale / Artesp", "operacao-ano-novo": "Em Pauta Avaré / SPVias", "falta-agua-vila-jardim": "Em Pauta Avaré", "corrida-elias-ward": "Em Pauta Avaré", "santa-casa-cirurgia": "Em Pauta Avaré / Santa Casa", "vacinacao-antirrabica": "Em Pauta Avaré", "pat-vagas": "Prefeitura de Avaré", "balanco-industria-comercio": "A Voz do Vale (Instagram)", "temporal-vila-martins": "Em Pauta Avaré", "arvore-vila-operaria": "Jornal Daniela Work", "ponto-facultativo": "Em Pauta Avaré", "emergencia": "Acontece Avaré", "policial-faca-idosos": "g1 Itapetininga e Região", "policial-golpe-entrega": "Em Pauta Avaré / Polícia Militar", "policial-medida-protetiva": "Jornalístico Avaré", "transito-bmw-paulo-novaes": "Jornal Daniela Work", "transito-capotamento-paranapanema": "Jornal Daniela Work", "policial-fiacao-250mil": "Ponto da Praia / g1", "policial-procurado-paraiba": "Polícia Militar (PMESP)", "policial-dig-alimentos": "Em Pauta Avaré / Polícia Civil"};
 function imagemDaMateria(n){
- const direta=n.imagem||n.foto||n.img||n.imagem_url||n.foto_url;
- if(direta)return direta.startsWith("http")||direta.startsWith("data:")?direta:BASE_BLOG+direta.replace(/^\//,"");
- if(IMAGENS_PROPRIAS.has(n.id))return "assets/materias/"+n.id+".webp?v=4";
- const ed=editoria(n);
- const generica={"Policial":"generica-policial","Saúde":"generica-saude","Esporte":"generica-esporte","Emprego e comércio":"generica-emprego","Cidade":"generica-cidade"}[ed]||"generica-cidade";
- return "assets/materias/"+generica+".webp?v=4";}
+ if(FOTOS_REAIS.has(n.id))return "assets/materias-reais/"+n.id+".webp?v=5";
+ return null;}
+function creditoDaMateria(n){return CREDITO_FOTO[n.id]?"Foto real publicada pela fonte: "+CREDITO_FOTO[n.id]:"Fonte sem foto própria desta matéria";}
 let imagemAtual="";
-function mostrarImagemPainel(src,alt){
- if(!src)return;
+function mostrarImagemPainel(src,alt,credito,manchete){
  const paineis=[$("painelEsquerdo"),$("painelCentral"),$("painelDireito")];
  const fundos=[$("fundoEsquerdo"),$("fundoCentral"),$("fundoDireito")];
- if(src!==imagemAtual){imagemAtual=src;fundos.forEach((img,i)=>{img.src=src;img.alt=i===1?(alt||"Imagem da matéria"):"";img.style.objectPosition=i===0?"22% 38%":i===2?"78% 38%":"center 38%";});}
- paineis.forEach(p=>p.classList.add("mostra-imagem"));fundos.forEach(img=>{img.style.animation="none";void img.offsetWidth;img.style.animation="";});}
+ $("creditoPainel").textContent=credito||"";
+ if(src){
+  $("seloImagem").textContent="● FOTO REAL DA FONTE";
+  paineis.forEach(p=>p.classList.remove("sem-foto-painel"));
+  if(src!==imagemAtual){imagemAtual=src;fundos.forEach((img,i)=>{img.src=src;img.alt=i===1?(alt||"Foto real da matéria"):"";img.style.objectPosition=i===0?"22% 38%":i===2?"78% 38%":"center 38%";});}
+  paineis.forEach(p=>p.classList.add("mostra-imagem"));
+ }else{
+  imagemAtual="";fundos.forEach(img=>img.removeAttribute("src"));
+  paineis.forEach(p=>p.classList.remove("mostra-imagem"));
+  $("painelCentral").classList.add("sem-foto-painel");
+  $("seloImagem").textContent="FONTE SEM FOTO";
+  const c=document.querySelector("#painelCentral .conteudo");
+  c.innerHTML='<div class="logo">AVARÉ <span>EM FOCO</span></div><div class="manchete-semfoto"></div><div class="sub">A fonte não publicou foto própria desta matéria</div>';
+  c.querySelector(".manchete-semfoto").textContent=manchete||"";
+ }
+}
 function montarFila(){
  fila=[];
  const f=vozes.falas;
- fila.push({quem:"ele",tag:"Abertura",manchete:"Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=4",audio:f["abertura-ele"].audio,legendas:[{ate:999,texto:f["abertura-ele"].texto}]});
- fila.push({quem:"ela",tag:"Abertura",manchete:"As notícias da nossa cidade",imagem:"assets/bandeira-avare.jpg",audio:f["abertura-ela"].audio,legendas:[{ate:999,texto:f["abertura-ela"].texto}]});
- noticias.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
- fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias/generica-policial.webp?v=4",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
- fila.push({quem:"ele",tag:"Policial",manchete:"Emergência: 190, 193 ou 192",imagem:"assets/materias/emergencia.webp?v=4",audio:f["chamada-policial-ele"].audio,legendas:[{ate:999,texto:f["chamada-policial-ele"].texto}]});
- POLICIAL.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
- fila.push({quem:"ela",tag:"Encerramento",manchete:"Obrigado pela audiência",imagem:"assets/bandeira-avare.jpg",audio:f["encerramento-ela"].audio,legendas:[{ate:999,texto:f["encerramento-ela"].texto}]});
- fila.push({quem:"ele",tag:"Encerramento",manchete:"Até a próxima edição. Boa noite, Avaré",imagem:"assets/materias/generica-cidade.webp?v=4",audio:f["encerramento-ele"].audio,legendas:[{ate:999,texto:f["encerramento-ele"].texto}]});
+ fila.push({quem:"ele",tag:"Abertura",manchete:"Boa noite, Avaré",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["abertura-ele"].audio,legendas:[{ate:999,texto:f["abertura-ele"].texto}]});
+ fila.push({quem:"ela",tag:"Abertura",manchete:"As notícias da nossa cidade",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["abertura-ela"].audio,legendas:[{ate:999,texto:f["abertura-ela"].texto}]});
+ noticias.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),credito:creditoDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
+ fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias-reais/policial-golpe-entrega.webp?v=5",credito:"Foto real publicada pela fonte: Em Pauta Avaré / Polícia Militar",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
+ fila.push({quem:"ele",tag:"Policial",manchete:"Emergência: 190, 193 ou 192",imagem:"assets/materias-reais/emergencia.webp?v=5",credito:"Foto real publicada pela fonte: Acontece Avaré",audio:f["chamada-policial-ele"].audio,legendas:[{ate:999,texto:f["chamada-policial-ele"].texto}]});
+ POLICIAL.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),credito:creditoDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
+ fila.push({quem:"ela",tag:"Encerramento",manchete:"Obrigado pela audiência",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["encerramento-ela"].audio,legendas:[{ate:999,texto:f["encerramento-ela"].texto}]});
+ fila.push({quem:"ele",tag:"Encerramento",manchete:"Até a próxima edição. Boa noite, Avaré",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["encerramento-ele"].audio,legendas:[{ate:999,texto:f["encerramento-ele"].texto}]});
 }
 function vinheta(){try{const C=new(window.AudioContext||window.webkitAudioContext)();const notas=[392,523.25,659.25,783.99];notas.forEach((fq,i)=>{const o=C.createOscillator(),g=C.createGain();o.type="triangle";o.frequency.value=fq;g.gain.setValueAtTime(.0001,C.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.16,C.currentTime+i*.16+.03);g.gain.exponentialRampToValueAtTime(.0001,C.currentTime+i*.16+.5);o.connect(g).connect(C.destination);o.start(C.currentTime+i*.16);o.stop(C.currentTime+i*.16+.55);});}catch(e){}}
 function marcarQuem(quem){
@@ -240,10 +257,10 @@ function tocarIndice(i){
  if(i<0||i>=fila.length){parar();$("estado").textContent="Fim da edição. Toque em assistir para ver de novo.";$("btnPlay").textContent="▶ Assistir ao telejornal";return;}
  indice=i;const s=fila[i];tocando=true;
  marcarQuem(s.quem);
- mostrarImagemPainel(s.imagem,"Imagem da matéria: "+s.manchete);
+ mostrarImagemPainel(s.imagem,"Foto real da matéria: "+s.manchete,s.credito,s.manchete);
  if(fila[i+1]&&fila[i+1].imagem){const pre=new Image();pre.src=fila[i+1].imagem;}
  $("lowerTag").textContent=s.tag;$("lowerManchete").textContent=s.manchete;
- $("lowerQuem").textContent=s.quem==="ela"?"Com a Tia Cida, na bancada":"Com Vanderlei, na bancada";
+ $("lowerQuem").textContent=s.quem==="ela"?"Com a Tia Cida, sentada na bancada":"Com Vanderlei, sentado na bancada";
  $("legenda").textContent=s.legendas&&s.legendas[0]?s.legendas[0].texto:s.manchete;
  $("estado").textContent="No ar: "+(i+1)+" de "+fila.length+" — "+s.tag;
  $("barraProgresso").style.width=((i)/fila.length*100)+"%";
@@ -272,7 +289,7 @@ function render(){
  $("chips").innerHTML=eds.map(e=>`<button class="chip ${e===filtro?"ativo":""}" data-ed="${e}">${e}</button>`).join("");
  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filtro=c.dataset.ed;render();});
  $("lista").innerHTML=lista.filter(n=>filtro==="Todas"||editoria(n)===filtro).map(n=>`
-  <article class="card" data-id="${n.id}"><img class="foto-materia" src="${imagemDaMateria(n)}" alt="Imagem da matéria: ${n.titulo}" loading="lazy"><span class="tag">${n.tag}</span><h3>${n.titulo}</h3>
+  <article class="card" data-id="${n.id}">${imagemDaMateria(n)?`<img class="foto-materia" src="${imagemDaMateria(n)}" alt="Foto real da matéria: ${n.titulo}" loading="lazy"><p class="credito-foto">${creditoDaMateria(n)}</p>`:`<div class="sem-foto">Fonte sem foto própria desta matéria</div>`}<span class="tag">${n.tag}</span><h3>${n.titulo}</h3>
   <p>${n.texto||""}</p><p class="fonte">${n.fonte||""}</p>
   <div class="acoes"><button class="assistir" onclick="assistirMateria('${n.id}')">▶ Assistir na bancada</button>
   ${n.link?`<a class="fonte-btn" href="${n.link}" target="_blank" rel="noopener">Abrir a fonte</a>`:""}</div></article>`).join("");
@@ -289,7 +306,7 @@ montarFila();render();
  montarFila();render();}catch(e){}})();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=5").catch(()=>{});
 </script>
 </body>
 </html>
