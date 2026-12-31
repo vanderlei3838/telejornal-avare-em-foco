@@ -65,14 +65,16 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .pessoa img.realista{height:min(56vw,340px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 .pessoa .pilha{position:relative}
 .pessoa img.realista.camada{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;pointer-events:none}
-/* v16: apresentador homem (terno) + apresentadora vivos (vídeo em loop): pisca, cabeça/corpo leve, mãos paradas atrás da bancada; rosto natural, sem efeito de boca */
+/* v17: homem + mulher vivos; uma notícia ele fala, outra ela fala; boca aberta natural (recorte real) só de quem fala, sincronizada com o volume da narração */
 .apresentadores{bottom:24.5%;gap:1.5%}
 .pessoa{width:47.5%}
 .pessoa .pilha{display:inline-block;line-height:0}
 .pessoa video.vivo{height:auto;width:min(100%,330px);max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 @keyframes respira{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.35deg)}}
 @keyframes falaCorpo{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2.5px) rotate(.7deg)}70%{transform:translateY(-1px) rotate(-.55deg)}}
-/* v16: sem efeito de boca — rosto natural do vídeo, só piscando */
+.pessoa .boca-falando{position:absolute;pointer-events:none;opacity:0;transform-origin:50% 38%;will-change:opacity,transform;z-index:2}
+#pessoaEle .boca-falando{left:39.7%;top:42.9%;width:20.6%}
+#pessoaEla .boca-falando{left:40%;top:37.1%;width:20%}
 .pessoa svg{width:100%;height:auto;display:block;overflow:visible}
 .olho{transform-origin:center;transform-box:fill-box;animation:pisca 4.6s infinite}
 @keyframes pisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
@@ -177,10 +179,10 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
    <div class="chao"></div>
    <div class="apresentadores">
     <div class="pessoa" id="pessoaEle" aria-label="Apresentador no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentador/apresentador-poster.webp?v=16" aria-label="Apresentador vivo, piscando na bancada"><source src="assets/apresentador/apresentador-vivo.webm?v=16" type="video/webm"></video></div>
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentador/apresentador-poster.webp?v=17" aria-label="Apresentador vivo, piscando na bancada"><source src="assets/apresentador/apresentador-vivo.webm?v=17" type="video/webm"></video><img class="boca-falando" id="bocaEle" src="assets/apresentador/apresentador-boca-falando.webp?v=17" alt="" aria-hidden="true"></div>
     </div>
     <div class="pessoa" id="pessoaEla" aria-label="Apresentadora no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=16" aria-label="Apresentadora viva, piscando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=16" type="video/webm"></video></div>
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=17" aria-label="Apresentadora viva, piscando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=17" type="video/webm"></video><img class="boca-falando" id="bocaEla" src="assets/apresentadora/apresentadora-boca-falando.webp?v=17" alt="" aria-hidden="true"></div>
     </div>
    </div>
    <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
@@ -285,11 +287,11 @@ function montarFila(){
  fila.push({quem:"ele",tag:"Abertura",manchete:"Boa noite, Avaré",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["abertura-ele"].audio,legendas:[{ate:999,texto:f["abertura-ele"].texto}]});
  fila.push({quem:"ela",tag:"Abertura",manchete:"As notícias da nossa cidade",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["abertura-ela"].audio,legendas:[{ate:999,texto:f["abertura-ela"].texto}]});
  noticias.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),credito:creditoDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
- fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias-reais/policial-golpe-entrega.webp?v=7",credito:"Foto real publicada pela fonte: Em Pauta Avaré / Polícia Militar",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
  fila.push({quem:"ele",tag:"Policial",manchete:"Emergência: 190, 193 ou 192",imagem:"assets/materias-reais/emergencia.webp?v=7",credito:"Foto real publicada pela fonte: Acontece Avaré",audio:f["chamada-policial-ele"].audio,legendas:[{ate:999,texto:f["chamada-policial-ele"].texto}]});
+ fila.push({quem:"ela",tag:"Policial",manchete:"Agora, o policial Avaré em Foco",imagem:"assets/materias-reais/policial-golpe-entrega.webp?v=7",credito:"Foto real publicada pela fonte: Em Pauta Avaré / Polícia Militar",audio:f["chamada-policial-ela"].audio,legendas:[{ate:999,texto:f["chamada-policial-ela"].texto}]});
  POLICIAL.forEach((n,i)=>{const q=i%2?"ela":"ele";const a=audioDe(n,q);if(a)fila.push({quem:a.quemReal||q,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),credito:creditoDaMateria(n),audio:a.audio,legendas:a.legendas,id:n.id});});
- fila.push({quem:"ela",tag:"Encerramento",manchete:"Obrigado pela audiência",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["encerramento-ela"].audio,legendas:[{ate:999,texto:f["encerramento-ela"].texto}]});
  fila.push({quem:"ele",tag:"Encerramento",manchete:"Até a próxima edição. Boa noite, Avaré",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["encerramento-ele"].audio,legendas:[{ate:999,texto:f["encerramento-ele"].texto}]});
+ fila.push({quem:"ela",tag:"Encerramento",manchete:"Obrigado pela audiência",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:f["encerramento-ela"].audio,legendas:[{ate:999,texto:f["encerramento-ela"].texto}]});
 }
 /* Vinhetas premium v8: abertura ao assistir e encerramento ao fim de todas as notícias.
    Só a vinheta entra; apresentadores, bancada, boca, câmera e tema travados na v7 não mudam. */
@@ -323,6 +325,7 @@ function cancelarVinheta(){
 }
 $("vinheta").onclick=()=>terminarVinheta();
 function marcarQuem(quem){
+ quemFalando=quem;
  const ele=$("pessoaEle"),ela=$("pessoaEla");
  ele.classList.toggle("falando",quem==="ele");ele.classList.toggle("ativa",quem==="ele");ele.classList.toggle("olhando",quem==="ela");
  ela.classList.toggle("falando",quem==="ela");ela.classList.toggle("ativa",quem==="ela");ela.classList.toggle("olhando",quem==="ele");
@@ -346,10 +349,29 @@ function tocarIndice(i){
 function parar(){tocando=false;audio.pause();marcarQuem(null);$("btnPlay").textContent="▶ Assistir ao telejornal";}
 audio.addEventListener("timeupdate",()=>{const s=fila[indice];if(!s||!s.legendas)return;const t=audio.currentTime;const l=s.legendas.find(x=>t<=x.ate)||s.legendas[s.legendas.length-1];if(l)$("legenda").textContent=l.texto;
  if(audio.duration)$("barraProgresso").style.width=((indice+audio.currentTime/audio.duration)/fila.length*100)+"%";});
-/* v16: som alto (ganho+compressor), sem efeito de boca */
-let actx=null;
-function ligarAnalisador(){try{if(actx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();const src=actx.createMediaElementSource(audio);const ganho=actx.createGain();ganho.gain.value=2.6;const comp=actx.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=14;comp.attack.value=0.003;comp.release.value=0.24;src.connect(ganho);ganho.connect(comp);comp.connect(actx.destination);}catch(e){}}
+/* v17: som alto (ganho+compressor) + boca natural sincronizada com o volume real */
+let actx=null,analisador=null,quemFalando=null,abertura=0;
+function ligarAnalisador(){try{if(actx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();const src=actx.createMediaElementSource(audio);const ganho=actx.createGain();ganho.gain.value=2.6;const comp=actx.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=14;comp.attack.value=0.003;comp.release.value=0.24;src.connect(ganho);ganho.connect(comp);analisador=actx.createAnalyser();analisador.fftSize=512;comp.connect(analisador);analisador.connect(actx.destination);}catch(e){}}
 document.querySelectorAll("video.vivo").forEach((v,i)=>{v.muted=true;if(i===1){v.playbackRate=0.97;}const tocar=()=>v.play().catch(()=>{});tocar();v.addEventListener("canplay",tocar,{once:true});});
+(function animarBoca(){
+ const dados=new Uint8Array(256);
+ function passo(){
+  let alvo=0;
+  if(quemFalando&&tocando&&!audio.paused&&analisador){
+   analisador.getByteTimeDomainData(dados);
+   let soma=0;for(let i=0;i<dados.length;i++){const d=(dados[i]-128)/128;soma+=d*d;}
+   const rms=Math.sqrt(soma/dados.length);
+   alvo=Math.max(0,Math.min(1,(rms-0.012)/0.11));
+  }
+  abertura+=(alvo-abertura)*(alvo>abertura?0.55:0.28);
+  if(abertura<0.015)abertura=0;
+  const ele=$("bocaEle"),ela=$("bocaEla");
+  const aplicar=(el,ativo)=>{if(!el)return;const a=ativo?abertura:0;el.style.opacity=a<=0?"0":String(0.25+0.75*a);el.style.transform=`translateY(${(a*1.6).toFixed(2)}px) scaleY(${(0.45+0.55*a).toFixed(3)})`;};
+  aplicar(ele,quemFalando==="ele");aplicar(ela,quemFalando==="ela");
+  requestAnimationFrame(passo);
+ }
+ requestAnimationFrame(passo);
+})();
 audio.addEventListener("ended",()=>{if(tocando)tocarIndice(indice+1);});
 $("btnPlay").onclick=()=>{if(vinhetaRodando){terminarVinheta();return;}if(tocando&&!audio.paused){audio.pause();tocando=false;marcarQuem(null);$("btnPlay").textContent="▶ Continuar o telejornal";return;}
  if(indice>=0&&indice<fila.length&&audio.src&&audio.currentTime>0&&!audio.ended){tocando=true;marcarQuem(fila[indice].quem);audio.muted=!somLigado;audio.play();$("btnPlay").textContent="⏸ Pausar o telejornal";return;}
@@ -384,7 +406,7 @@ montarFila();render();
  montarFila();render();}catch(e){}})();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=12").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=17").catch(()=>{});
 </script>
 </body>
 </html>
