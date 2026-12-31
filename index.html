@@ -137,6 +137,7 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .controles{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 18px;font-weight:800}
 .btn-play{background:var(--marinho);color:#fff;flex:1;font-size:16px;box-shadow:0 6px 16px rgba(18,50,94,.3)}
+.btn-instalar{background:var(--verde);color:#fff;flex:1 1 100%;font-size:16px;box-shadow:0 6px 16px rgba(30,125,70,.35)}
 .btn-sec{background:#fff;color:var(--marinho);border:2px solid var(--ouro2)}
 .progresso{height:8px;background:#eadfba;border-radius:99px;overflow:hidden;margin:10px 0 2px}
 .progresso div{height:100%;width:0;background:linear-gradient(90deg,var(--ouro),var(--ouro2));transition:width .4s}
@@ -207,7 +208,7 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
   <button class="btn-sec" id="btnAnterior" aria-label="Matéria anterior">⏮</button>
   <button class="btn-sec" id="btnProxima" aria-label="Próxima matéria">⏭</button>
   <button class="btn-sec" id="btnSom" aria-label="Ligar ou desligar o som">🔊</button>
-  <button class="btn-sec" id="btnInstalar" hidden>📲 Instalar</button>
+  <button class="btn-instalar" id="btnInstalar">📲 Instalar o telejornal no celular</button>
  </div>
  <div class="progresso"><div id="barraProgresso"></div></div>
  <div class="estado" id="estado">Três edições por dia: 7h, 12h e 18h — notícias e policial, só de Avaré.</div>
@@ -425,8 +426,17 @@ montarFila();render();aplicarEdicao();
  if(rn.ok){const j=await rn.json();if(j.noticias&&j.noticias.length){const extra=noticias.filter(n=>!j.noticias.some(x=>x.id===n.id));noticias=[...extra,...j.noticias];}}
  if(rv.ok){const j=await rv.json();if(j&&Object.keys(j).length)narracoes={...narracoes,...j};}
  montarFila();render();aplicarEdicao();}catch(e){}})();
-let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
-$("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
+let deferred=null;
+if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){$("btnInstalar").textContent="✓ Telejornal já instalado neste celular";}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
+window.addEventListener("appinstalled",()=>{deferred=null;$("btnInstalar").textContent="✓ Telejornal instalado";$("estado").textContent="Telejornal instalado. Abra pelo ícone com a bandeira de Avaré na tela do celular.";});
+$("btnInstalar").onclick=async()=>{
+ if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){$("estado").textContent="O telejornal já está instalado e aberto como aplicativo neste celular.";return;}
+ if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;
+  $("estado").textContent=r.outcome==="accepted"?"Instalando o telejornal. O ícone com a bandeira de Avaré vai aparecer na tela do celular.":"Instalação não concluída. Toque em Instalar de novo quando quiser.";return;}
+ $("estado").textContent="Para instalar: toque nos três pontinhos ⋮ do Chrome, depois em “Instalar app” ou “Adicionar à tela inicial” e confirme em Instalar.";
+ $("legenda").textContent="Instalar: três pontinhos ⋮ do Chrome → Instalar app → Instalar. O ícone é a bandeira de Avaré.";
+ window.scrollTo({top:0,behavior:"smooth"});};
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=22").catch(()=>{});
 </script>
 </body>
