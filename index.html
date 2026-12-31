@@ -65,7 +65,7 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .pessoa img.realista{height:min(56vw,340px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 .pessoa .pilha{position:relative}
 .pessoa img.realista.camada{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;pointer-events:none}
-/* v12: apresentador William + apresentadora vivos (vídeo em loop): pisca, cabeça/corpo leve, mãos paradas atrás da bancada; boca abre com a voz */
+/* v13: apresentador homem (terno) + apresentadora vivos (vídeo em loop): pisca, cabeça/corpo leve, mãos paradas atrás da bancada; boca abre com a voz */
 .apresentadores{bottom:24.5%;gap:1.5%}
 .pessoa{width:47.5%}
 .pessoa .pilha{display:inline-block;line-height:0}
@@ -75,7 +75,7 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .pessoa.falando .pilha{animation:falaCorpo 1.15s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.35deg)}}
 @keyframes falaCorpo{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2.5px) rotate(.7deg)}70%{transform:translateY(-1px) rotate(-.55deg)}}
-.boca-viva{position:absolute;left:48.7%;top:49.6%;width:9%;aspect-ratio:4.2/1;transform:translate(-50%,-50%) scaleY(.12);transform-origin:center;border-radius:50%;opacity:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,rgba(74,28,24,.92) 0 34%,rgba(122,58,50,.75) 58%,rgba(150,90,80,0) 78%);filter:blur(.7px)}
+.boca-viva{position:absolute;left:50%;top:47%;width:8%;aspect-ratio:4.2/1;transform:translate(-50%,-50%) scaleY(.12);transform-origin:center;border-radius:50%;opacity:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,rgba(74,28,24,.92) 0 34%,rgba(122,58,50,.75) 58%,rgba(150,90,80,0) 78%);filter:blur(.7px)}
 .pessoa#pessoaEla .boca-viva{left:50.8%;top:41.8%;width:8.2%}
 .pessoa svg{width:100%;height:auto;display:block;overflow:visible}
 .boca{transform-origin:center;transform-box:fill-box}
@@ -183,11 +183,11 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
    </div>
    <div class="chao"></div>
    <div class="apresentadores">
-    <div class="pessoa" id="pessoaEle" aria-label="Apresentador William no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/william/william-poster.webp?v=12" aria-label="Apresentador William vivo, piscando e falando na bancada"><source src="assets/william/william-vivo.webm?v=12" type="video/webm"></video><span class="boca-viva" aria-hidden="true"></span></div>
+    <div class="pessoa" id="pessoaEle" aria-label="Apresentador no telejornal na bancada">
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentador/apresentador-poster.webp?v=13" aria-label="Apresentador vivo, piscando e falando na bancada"><source src="assets/apresentador/apresentador-vivo.webm?v=13" type="video/webm"></video><span class="boca-viva" aria-hidden="true"></span></div>
     </div>
     <div class="pessoa" id="pessoaEla" aria-label="Apresentadora no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=12" aria-label="Apresentadora viva, piscando e falando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=12" type="video/webm"></video><span class="boca-viva" aria-hidden="true"></span></div>
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=13" aria-label="Apresentadora viva, piscando e falando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=13" type="video/webm"></video><span class="boca-viva" aria-hidden="true"></span></div>
     </div>
    </div>
    <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
