@@ -185,7 +185,7 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
     </div>
    </div>
    <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
-   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div><div class="quem" id="lowerQuem">Apresentadores sentados na bancada</div></div>
+   <div class="lower"><div class="tag" id="lowerTag">Telejornal</div><div class="manchete" id="lowerManchete">Toque em assistir e veja a edição de hoje</div></div>
   </div>
   <div class="legenda" id="legenda">Boa noite, Avaré. Toque em “Assistir ao telejornal”.</div>
   <div class="vinheta" id="vinheta" hidden role="img" aria-label="Vinheta do Telejornal Avaré em Foco, com a bandeira oficial de Avaré">
@@ -336,7 +336,6 @@ function tocarIndice(i){
  mostrarImagemPainel(s.imagem,"Foto real da matéria: "+s.manchete,s.credito,s.manchete);
  if(fila[i+1]&&fila[i+1].imagem){const pre=new Image();pre.src=fila[i+1].imagem;}
  $("lowerTag").textContent=s.tag;$("lowerManchete").textContent=s.manchete;
- $("lowerQuem").textContent=s.quem==="ela"?"Apresentadora sentada na bancada":"Apresentador sentado na bancada";
  $("legenda").textContent=s.legendas&&s.legendas[0]?s.legendas[0].texto:s.manchete;
  $("estado").textContent="No ar: "+(i+1)+" de "+fila.length+" — "+s.tag;
  $("barraProgresso").style.width=((i)/fila.length*100)+"%";
@@ -391,7 +390,7 @@ montarFila();render();
  montarFila();render();}catch(e){}})();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=8").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=9").catch(()=>{});
 </script>
 </body>
 </html>
