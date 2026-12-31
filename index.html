@@ -65,14 +65,14 @@ main{max-width:760px;margin:0 auto;padding:12px 12px 40px}
 .pessoa img.realista{height:min(56vw,340px);width:auto;max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 .pessoa .pilha{position:relative}
 .pessoa img.realista.camada{position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;pointer-events:none}
-/* v17: homem + mulher vivos; uma notícia ele fala, outra ela fala; boca aberta natural (recorte real) só de quem fala, sincronizada com o volume da narração */
+/* v18: homem + mulher vivos; uma notícia ele fala, outra ela fala; boca aberta natural (recorte real) 1mm mais para cima, só de quem fala, sincronizada com o volume da narração */
 .apresentadores{bottom:24.5%;gap:1.5%}
 .pessoa{width:47.5%}
 .pessoa .pilha{display:inline-block;line-height:0}
 .pessoa video.vivo{height:auto;width:min(100%,330px);max-width:100%;object-fit:contain;margin:0 auto;display:block;filter:drop-shadow(0 10px 14px rgba(18,50,94,.35))}
 @keyframes respira{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.35deg)}}
 @keyframes falaCorpo{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-2.5px) rotate(.7deg)}70%{transform:translateY(-1px) rotate(-.55deg)}}
-.pessoa .boca-falando{position:absolute;pointer-events:none;opacity:0;transform-origin:50% 38%;will-change:opacity,transform;z-index:2}
+.pessoa .boca-falando{position:absolute;margin-top:-1mm;pointer-events:none;opacity:0;transform-origin:50% 38%;will-change:opacity,transform;z-index:2}
 #pessoaEle .boca-falando{left:39.7%;top:42.9%;width:20.6%}
 #pessoaEla .boca-falando{left:40%;top:37.1%;width:20%}
 .pessoa svg{width:100%;height:auto;display:block;overflow:visible}
@@ -179,10 +179,10 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
    <div class="chao"></div>
    <div class="apresentadores">
     <div class="pessoa" id="pessoaEle" aria-label="Apresentador no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentador/apresentador-poster.webp?v=17" aria-label="Apresentador vivo, piscando na bancada"><source src="assets/apresentador/apresentador-vivo.webm?v=17" type="video/webm"></video><img class="boca-falando" id="bocaEle" src="assets/apresentador/apresentador-boca-falando.webp?v=17" alt="" aria-hidden="true"></div>
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentador/apresentador-poster.webp?v=18" aria-label="Apresentador vivo, piscando na bancada"><source src="assets/apresentador/apresentador-vivo.webm?v=18" type="video/webm"></video><img class="boca-falando" id="bocaEle" src="assets/apresentador/apresentador-boca-falando.webp?v=18" alt="" aria-hidden="true"></div>
     </div>
     <div class="pessoa" id="pessoaEla" aria-label="Apresentadora no telejornal na bancada">
-     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=17" aria-label="Apresentadora viva, piscando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=17" type="video/webm"></video><img class="boca-falando" id="bocaEla" src="assets/apresentadora/apresentadora-boca-falando.webp?v=17" alt="" aria-hidden="true"></div>
+     <div class="pilha"><video class="vivo" autoplay muted loop playsinline preload="auto" poster="assets/apresentadora/apresentadora-poster.webp?v=18" aria-label="Apresentadora viva, piscando na bancada"><source src="assets/apresentadora/apresentadora-viva.webm?v=18" type="video/webm"></video><img class="boca-falando" id="bocaEla" src="assets/apresentadora/apresentadora-boca-falando.webp?v=18" alt="" aria-hidden="true"></div>
     </div>
    </div>
    <div class="bancada"><div class="marca">AVARÉ <span>EM FOCO</span></div></div>
@@ -349,7 +349,7 @@ function tocarIndice(i){
 function parar(){tocando=false;audio.pause();marcarQuem(null);$("btnPlay").textContent="▶ Assistir ao telejornal";}
 audio.addEventListener("timeupdate",()=>{const s=fila[indice];if(!s||!s.legendas)return;const t=audio.currentTime;const l=s.legendas.find(x=>t<=x.ate)||s.legendas[s.legendas.length-1];if(l)$("legenda").textContent=l.texto;
  if(audio.duration)$("barraProgresso").style.width=((indice+audio.currentTime/audio.duration)/fila.length*100)+"%";});
-/* v17: som alto (ganho+compressor) + boca natural sincronizada com o volume real */
+/* v18: som alto (ganho+compressor) + boca natural sincronizada com o volume real */
 let actx=null,analisador=null,quemFalando=null,abertura=0;
 function ligarAnalisador(){try{if(actx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();const src=actx.createMediaElementSource(audio);const ganho=actx.createGain();ganho.gain.value=2.6;const comp=actx.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=18;comp.ratio.value=14;comp.attack.value=0.003;comp.release.value=0.24;src.connect(ganho);ganho.connect(comp);analisador=actx.createAnalyser();analisador.fftSize=512;comp.connect(analisador);analisador.connect(actx.destination);}catch(e){}}
 document.querySelectorAll("video.vivo").forEach((v,i)=>{v.muted=true;if(i===1){v.playbackRate=0.97;}const tocar=()=>v.play().catch(()=>{});tocar();v.addEventListener("canplay",tocar,{once:true});});
@@ -406,7 +406,7 @@ montarFila();render();
  montarFila();render();}catch(e){}})();
 let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("btnInstalar").hidden=false;});
 $("btnInstalar").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("btnInstalar").hidden=true;}};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=17").catch(()=>{});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=18").catch(()=>{});
 </script>
 </body>
 </html>
