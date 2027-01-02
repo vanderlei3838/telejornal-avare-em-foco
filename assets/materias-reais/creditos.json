@@ -234,5 +234,15 @@
   "largura": 1200,
   "altura": 675,
   "bytes": 112642
+ },
+ "camping-municipal-15-mil-turistas": {
+  "status": "real",
+  "arquivo": "assets/materias-reais/camping-municipal-15-mil-turistas.webp",
+  "foto_url": "https://s2-g1.glbimg.com/Ihq9Of2FpVD3sIYmmkbAqNLXZsc=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2027/C/l/NYYAFlQbKJPXqFv8REnw/sor-camping-feriado-010127.transfer-frame-1995.jpeg",
+  "fonte_url": "https://portalfm925.com.br/news/viewAuto/com-entrada-gratuita-e-diaria-a-r-50-camping-municipal-de-avare-se-prepara-para-receber-15-mil-turistas-em-janeiro",
+  "fonte": "Foto: Reprodução/TV TEM, matéria g1 Itapetininga e Região, 02/01/2027.",
+  "largura": 1280,
+  "altura": 720,
+  "bytes": 168628
  }
 }
