@@ -221,14 +221,14 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:10px;line-h
 
 <section class="tempo" id="tempoAvare" aria-label="Tempo e temperatura em Avaré">
   <h2>🌦️ Tempo em Avaré</h2>
-  <div class="agora">22°C agora</div>
-  <div>Chuva fraca nesta noite de sexta, 1º de janeiro.</div>
+  <div class="agora">21°C agora</div>
+  <div>Madrugada nublada neste sábado, 2 de janeiro.</div>
   <div class="grade">
-   <div class="dia"><strong>Hoje — sexta 01/01</strong><br>🌡️ 20°C a 33°C<br>🌧️ Chuva fraca à noite, 22°C agora</div>
-   <div class="dia"><strong>Amanhã — sábado 02/01</strong><br>🌡️ 19°C a 29°C<br>⛈️ Trovoadas à tarde, chance de chuva de 60%</div>
+   <div class="dia"><strong>Hoje — sábado 02/01</strong><br>🌡️ 19°C a 29°C<br>⛈️ Trovoadas à tarde, chance de chuva de 70%, 21°C agora</div>
+   <div class="dia"><strong>Amanhã — domingo 03/01</strong><br>🌡️ 20°C a 29°C<br>🌦️ Pancadas de chuva</div>
   </div>
-  <div class="alerta">⚠️ AVISO INMET — Perigo potencial de tempestade em Avaré neste sábado, 02/01, da 0h às 23h59: chuva de até 50 mm no dia, ventos de 40 a 60 km/h e possibilidade de granizo. Evite se abrigar debaixo de árvores. Defesa Civil 199 • Bombeiros 193.</div>
-  <p class="fonte-tempo">Fonte: aviso oficial do INMET (Avaré na área do aviso) e previsão Climatempo/weather.com, conferidos em 01/01/2027. Atualizado nas edições das 7h, 12h e 18h.</p>
+  <div class="alerta">⚠️ AVISO INMET — Perigo potencial de tempestade em Avaré neste sábado, 02/01, e também no domingo, 03/01, até as 23h59: chuva de até 50 mm no dia, ventos de 40 a 60 km/h e possibilidade de granizo. Evite se abrigar debaixo de árvores. Defesa Civil 199 • Bombeiros 193.</div>
+  <p class="fonte-tempo">Fonte: aviso oficial do INMET (Avaré na área do aviso) e previsão weather.com/Olho no Tempo, conferidos em 02/01/2027. Atualizado nas edições das 7h, 12h e 18h.</p>
  </section>
  <div class="horarios" id="horarios" aria-label="Horários do telejornal"><span data-edicao="manha">🌅 7h da manhã</span><span data-edicao="tarde">☀️ 12h do meio-dia</span><span data-edicao="noite">🌙 18h da tarde</span></div>
  <div class="controles">
@@ -337,8 +337,8 @@ function montarFila(){
  fila.push({quem:q,tag:ed.rotulo,manchete:ed.saudacao+", Avaré",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:ab1.audio,legendas:[{ate:999,texto:ab1.texto}]});
  q=proximo(); const ab2=f["abertura-"+ed.chave+"-"+q]||f["abertura-"+q];
  fila.push({quem:q,tag:ed.rotulo,manchete:"As notícias atualizadas da nossa cidade",imagem:"assets/bandeira-avare.jpg",credito:"Bandeira oficial de Avaré",audio:ab2.audio,legendas:[{ate:999,texto:ab2.texto}]});
- q=proximo(); fila.push({id:"tempo-hoje",quem:"ele",selo:"🌦️ TEMPO EM AVARÉ",tag:"Tempo • 01/01",manchete:"Tempo em Avaré: 22°C agora, chuva fraca nesta noite",imagem:"assets/tempo/tempo-hoje.webp?v=29",credito:"Previsão Climatempo/weather.com, conferida em 01/01/2027",audio:"assets/apresentadores/tempo-hoje-ele.mp3?v=29",legendas:[{ate:999,texto:"Agora, o tempo em Avaré. Nesta sexta, 1º de janeiro, a noite tem chuva fraca. Temperatura agora em torno de 22 graus, com mínima de 20 graus nesta noite."}]});
- q=proximo(); fila.push({id:"tempo-alerta-inmet",quem:"ela",selo:"⚠️ ALERTA INMET",tag:"⚠️ Alerta INMET • sábado 02/01",manchete:"Aviso de tempestade em Avaré neste sábado — perigo potencial",imagem:"assets/tempo/tempo-alerta.webp?v=29",credito:"Fonte: aviso oficial do INMET, Avaré na área, conferido em 01/01/2027",audio:"assets/apresentadores/tempo-alerta-ela.mp3?v=29",legendas:[{ate:999,texto:"Atenção para sábado, dia 2. Avaré está na área do aviso amarelo do INMET, perigo potencial para tempestade, da meia-noite às 23h59. Chuva de até 50 milímetros no dia, ventos de 40 a 60 quilômetros por hora e possibilidade de granizo. Amanhã, mínima de 19 e máxima de 29 graus, com trovoadas à tarde. Evite árvores. Defesa Civil 199, Bombeiros 193."}]});
+ q=proximo(); fila.push({id:"tempo-hoje",quem:"ele",selo:"🌦️ TEMPO EM AVARÉ",tag:"Tempo • 01/01",manchete:"Tempo em Avaré: 22°C agora, chuva fraca nesta noite",imagem:"assets/tempo/tempo-hoje.webp?v=29",credito:"Previsão Climatempo/weather.com, conferida em 01/01/2027",audio:"assets/apresentadores/tempo-hoje-ele.mp3?v=30",legendas:[{ate:999,texto:"Agora, o tempo em Avaré. Neste sábado, 2 de janeiro, madrugada nublada, em torno de 21 graus. Hoje, mínima de 19 e máxima de 29 graus, com trovoadas à tarde e chance de chuva de 70 por cento."}]});
+ q=proximo(); fila.push({id:"tempo-alerta-inmet",quem:"ela",selo:"⚠️ ALERTA INMET",tag:"⚠️ Alerta INMET • sábado 02/01",manchete:"Aviso de tempestade em Avaré neste sábado — perigo potencial",imagem:"assets/tempo/tempo-alerta.webp?v=29",credito:"Fonte: aviso oficial do INMET, Avaré na área, conferido em 01/01/2027",audio:"assets/apresentadores/tempo-alerta-ela.mp3?v=30",legendas:[{ate:999,texto:"E atenção: Avaré está na área do aviso amarelo do INMET, perigo potencial para tempestade neste sábado, dia 2, e também no domingo, dia 3, até as 23h59. Chuva de até 50 milímetros no dia, ventos de 40 a 60 quilômetros por hora e possibilidade de granizo. Amanhã, domingo, mínima de 20 e máxima de 29 graus, com pancadas de chuva. Evite árvores. Defesa Civil 199, Bombeiros 193."}]});
  noticias.forEach(n=>{const quem=proximo();const a=audioDe(n,quem);if(a)fila.push({id:n.id,quem:a.quemReal||quem,tag:n.tag,manchete:n.titulo,imagem:imagemDaMateria(n),credito:creditoDaMateria(n),audio:a.audio,legendas:a.legendas});});
  q=proximo(); fila.push({quem:q,tag:"Policial",manchete:q==="ele"?"Emergência: 190, 193 ou 192":"Agora, o policial Avaré em Foco",imagem:q==="ele"?"assets/materias-reais/emergencia.webp?v=7":"assets/materias-reais/policial-golpe-entrega.webp?v=7",credito:"Foto real publicada pela fonte",audio:f["chamada-policial-"+q].audio,legendas:[{ate:999,texto:f["chamada-policial-"+q].texto}]});
  q=proximo(); fila.push({quem:q,tag:"Policial",manchete:q==="ele"?"Emergência: 190, 193 ou 192":"Agora, o policial Avaré em Foco",imagem:q==="ele"?"assets/materias-reais/emergencia.webp?v=7":"assets/materias-reais/policial-golpe-entrega.webp?v=7",credito:"Foto real publicada pela fonte",audio:f["chamada-policial-"+q].audio,legendas:[{ate:999,texto:f["chamada-policial-"+q].texto}]});
